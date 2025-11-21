@@ -1,0 +1,43 @@
+import turtle
+import random
+import colorsys
+
+
+wn=turtle.Screen()
+wn.setup(1200,680)
+wn.bgcolor('black')
+
+t=turtle.Turtle()
+t.speed(0)
+turtle.tracer(2)
+t.hideturtle()
+hue=0.5
+
+for i in range (50):
+    x=random.randint(-400,400)
+    y=random.randint(-200,400)
+    z=random.randint(-100,450)
+    t.penup()
+    t.goto(x,y)
+    t.pendown()
+
+    size=random.randint(10,200)
+
+    for i in range (36):
+        color = colorsys.hsv_to_rgb(hue,1,1)
+        t.pencolor(color)
+        t.fd(size)
+        t.bk(size)
+        t.lt(10)
+        hue +=0.01
+
+
+        def write(massage,pos):
+            x,y = pos
+            t.put()
+            t.goto(x,y)
+            style=('stencil std' ,30, 'italic')
+            t.write(massage,font =style)
+
+            write('Happy Diwali' ,-320,0)
+wn.mainloop()
